@@ -71,7 +71,7 @@ Formula-heavy pages converted from Word have dual copies: VML `<v:imagedata src=
 
 ### 6. Cover
 `templates/make_cover.py` — PIL, dark red `#8C1F28` + `#F5E9D0` text, wqy-zenhei font. `book.set_cover("cover.jpg", bytes)`.
-用户要**真实书影**时不要用它：走 `references/cover-from-scan.md` + `scripts/prepare_cover_scan.py`。
+**默认不用程序绘制封面**：先取真实书影（扫描件封面页 → `references/cover-from-scan.md` + `scripts/prepare_cover_scan.py`；扫描件没有封面页 → 豆瓣条目 `/l/` 大图 + vision 复核书名卷次），两处都拿不到才退回本模板，并在交付说明写明「未取到真实书影」。
 
 ### 7. Verify — run `scripts/verify_epub.py <book.epub>`
 Checks: every `.xhtml/.opf/.ncx` XML-valid via lxml; every `<img src>` exists in package; no garbage residues (`\u0000`, `�`, `&lt;a id=`, `<v:`, `![if`, `msEquation`); metadata present; total body char count. Spot-check chapter first/last lines too.
